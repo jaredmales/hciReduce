@@ -106,6 +106,35 @@
  * `diagnostics=true` or pass `--diagnostics` to print the resolved annulus, filters, signal coordinates,
  * invalid-pixel counts, and SNR measurements to standard error.
  *
+ * \section hcianalyze_rtimv Viewing SNR maps in rtimv
+ *
+ * The optional rtimv plugin marks the known planets and injected fakes in a local hciAnalyze FITS map.
+ * A solid circle marks the SNR measurement aperture. A thinner dashed circle marks the noise-exclusion
+ * mask when the FITS header gives a different radius. Both circles include the half-pixel inclusion buffer.
+ * The label shows the highest finite SNR within the measurement aperture in the current plane, rounded to
+ * two decimal places, for example `7.50`. It shows `n/a` if the aperture has no finite samples.
+ * Injected fakes have yellow circles and labels. Other sources use rtimv's status text color.
+ *
+ * Hover inside either circle to expand the label with the zero-based planet or fake number, position angle
+ * in degrees east of north, separation in pixels, and current SNR. Where circles overlap, the closest
+ * center wins. Older maps without source names use the source index. Missing measurements show `n/a`.
+ *
+ * The upper-left caption shows the current mode count for KLIP or mode fraction for
+ * P4 when the FITS header supplies the mode vector. The caption uses rtimv's status text color.
+ * The labels and caption use 1.75 times the view font size and rtimv's font luminance adjustment
+ * for their backgrounds. Press `o` in the image window to hide or show the overlay.
+ * Pass `--log.plugins=true` to rtimv to see the plugin's startup message.
+ *
+ * CMake builds `rtimv_hciAnalyzePlugin` when it finds the rtimv library and headers with the image-state API,
+ * the matching Qt Widgets development package, and CFITSIO. Set `HCIREDUCE_BUILD_RTIMV_PLUGIN=OFF` to skip
+ * the plugin. Installation places it in `bin/plugins` under the install prefix by default. For an uninstalled
+ * build or a separate install prefix, put the plugin directory on rtimv's `RTIMV_PLUGIN_PATH`. For example,
+ * from the repository root after building in `_build`:
+ *
+ * \code{.sh}
+ * RTIMV_PLUGIN_PATH="$PWD/_build/src/rtimv" rtimv /path/to/product_snr.fits
+ * \endcode
+ *
  * See the \ref hcianalyze_configuration_dictionary "hciAnalyze configuration dictionary" for all options.
  *
  * @}

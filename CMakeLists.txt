@@ -16,6 +16,7 @@ set(HCIREDUCE_COVERAGE_TEST_TIMEOUT 300 CACHE STRING "CTest timeout (seconds) fo
 option(HCIREDUCE_BUILD_DOCS "Whether or not to build Doxygen docs as part of the default build" OFF)
 option(HCIREDUCE_BUILD_CPU_BENCHMARKS "Whether or not to build standalone CPU performance benchmarks" OFF)
 option(HCIREDUCE_BUILD_CUDA_BENCHMARKS "Whether or not to build standalone CUDA performance benchmarks" OFF)
+option(HCIREDUCE_BUILD_RTIMV_PLUGIN "Build the hciAnalyze overlay when compatible rtimv development files are installed" ON)
 option(HCIREDUCE_ENABLE_EXPERIMENTAL_P4_PRECISION
        "Whether or not to build internal P4 all-double and FP32-eigensolve comparison entry points" OFF)
 
@@ -72,6 +73,10 @@ else()
 endif()
 
 add_custom_target(tests DEPENDS hcireduceTests)
+
+if(HCIREDUCE_BUILD_RTIMV_PLUGIN)
+    add_subdirectory(src/rtimv)
+endif()
 
 #######################################################################
 #
